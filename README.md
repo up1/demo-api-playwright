@@ -20,6 +20,17 @@ The server listens on http://localhost:3000. To use another port:
 PORT=4000 npm start
 ```
 
+## Deploy to Vercel
+
+[vercel.json](vercel.json) routes `/api/posts` to the Express app in `api/server.js`.
+
+```bash
+npx vercel          # preview deployment (first run asks you to log in and link the project)
+npx vercel --prod   # production deployment
+```
+
+Then test: `curl https://<your-deployment>.vercel.app/api/posts`
+
 ## 2. Test with curl
 
 ```bash
