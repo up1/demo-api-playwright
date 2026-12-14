@@ -1,4 +1,11 @@
 {
   "version": 2,
-  "rewrites": [{ "source": "/api/posts", "destination": "/api/server.js" }]
+  "functions": {
+    "api/server.js": { "includeFiles": "openapi.yaml" }
+  },
+  "rewrites": [
+    { "source": "/api/posts", "destination": "/api/server.js" },
+    { "source": "/doc", "destination": "/api/server.js" },
+    { "source": "/doc/openapi.yaml", "destination": "/api/server.js" }
+  ]
 }

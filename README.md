@@ -22,7 +22,9 @@ PORT=4000 npm start
 
 ## API documentation (Swagger / OpenAPI)
 
-The spec is in [openapi.yaml](openapi.yaml). To view it, paste it into https://editor.swagger.io or run:
+With the server running, open http://localhost:3000/doc for Swagger UI (the spec itself is served at `/doc/openapi.yaml`).
+
+The spec is in [openapi.yaml](openapi.yaml). You can also paste it into https://editor.swagger.io or run:
 
 ```bash
 npx @redocly/cli preview-docs openapi.yaml
