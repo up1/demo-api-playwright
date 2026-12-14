@@ -1,0 +1,56 @@
+openapi: 3.0.3
+info:
+  title: Demo API
+  description: >
+    Fetches posts from https://dummyjson.com/posts with axios and returns
+    only the first 2 posts, with `id` and `title`.
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+    description: Local
+paths:
+  /api/posts:
+    get:
+      summary: Get 2 posts
+      operationId: getPosts
+      responses:
+        '200':
+          description: The first 2 posts
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 2
+                items:
+                  $ref: '#/components/schemas/Post'
+              example:
+                - id: 1
+                  title: His mother had always taught him
+                - id: 2
+                  title: He was an expert but not in a discipline
+        '502':
+          description: Upstream (dummyjson.com) request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: Failed to fetch posts from upstream
+components:
+  schemas:
+    Post:
+      type: object
+      required: [id, title]
+      properties:
+        id:
+          type: integer
+          example: 1
+        title:
+          type: string
+          example: His mother had always taught him
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string

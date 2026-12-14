@@ -20,6 +20,14 @@ The server listens on http://localhost:3000. To use another port:
 PORT=4000 npm start
 ```
 
+## API documentation (Swagger / OpenAPI)
+
+The spec is in [openapi.yaml](openapi.yaml). To view it, paste it into https://editor.swagger.io or run:
+
+```bash
+npx @redocly/cli preview-docs openapi.yaml
+```
+
 ## Deploy to Vercel
 
 [vercel.json](vercel.json) routes `/api/posts` to the Express app in `api/server.js`.
